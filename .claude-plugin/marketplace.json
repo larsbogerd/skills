@@ -1,0 +1,15 @@
+{
+  "name": "larsbogerd",
+  "owner": {
+    "name": "Lars Bogerd",
+    "url": "https://github.com/larsbogerd"
+  },
+  "description": "Lars Bogerd's personal agent skills, as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "larsbogerd-skills",
+      "source": "./",
+      "description": "Lars Bogerd's personal agent skills."
+    }
+  ]
+}
