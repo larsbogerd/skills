@@ -1,53 +1,51 @@
-# sync-agent-skills
+# skills
 
-A Claude Code skill that links skills from `~/.agents/skills/` into `~/.claude/skills/`.
+My personal agent skills for Claude Code and other coding agents.
 
-`~/.agents/skills/` is a shared folder for many coding agents. Claude Code reads skills only from `~/.claude/skills/`. A skill in `~/.agents/skills/` is not available in Claude Code until a symbolic link (a "link") to it is in `~/.claude/skills/`.
+## Skills
 
-## When you need this skill
-
-Use this skill for skills that have no link:
-
-- Skills that you put in `~/.agents/skills/` manually. For example, a skill that you wrote, copied, or cloned with Git.
-- Skills that you installed with `npx skills add` for other agents only.
-
-For each such skill, this skill puts a link in `~/.claude/skills/`. It also removes its own links to skills that are no longer in `~/.agents/skills/`.
+| Skill | What it does |
+|---|---|
+| [`sync-agent-skills`](skills/sync-agent-skills/SKILL.md) | Links skills from `~/.agents/skills/` into `~/.claude/skills/`, so that skills you add by hand, or install for other agents only, show up in Claude Code. Removes links to skills that are gone. |
 
 ## Install
 
-Requirements: macOS or Linux, Node.js, and Claude Code.
+### With skills.sh
+
+Requires [Node.js](https://nodejs.org).
 
 ```sh
-npx skills add larsbogerd/sync-agent-skills -g
+npx skills add larsbogerd/skills -g
 ```
 
-When the command asks for the agents, select Claude Code.
+Select the skills you want and the agents to install them for. To update: `npx skills update -g`.
 
-To get a new version of the skill:
+### As a Claude Code plugin
 
 ```sh
-npx skills update sync-agent-skills -g
+claude plugin install larsbogerd-skills --marketplace larsbogerd/skills
 ```
 
-## Use
+This installs all the skills. To update: `claude plugin update larsbogerd-skills@larsbogerd`.
 
-After you add a skill to `~/.agents/skills/` or remove one, tell Claude "sync skills". You can also run `/sync-agent-skills`.
+Use one of the two ways, not both. With both, Claude Code shows each skill twice.
 
-To run the sync without Claude:
+## Develop
 
 ```sh
-sh ~/.claude/skills/sync-agent-skills/scripts/sync.sh
+git clone https://github.com/larsbogerd/skills.git
+sh skills/scripts/link-skills.sh
 ```
 
-The script writes one line for each skill. A skill is a folder that contains a `SKILL.md` file. The script ignores other folders.
+`link-skills.sh` links each skill in this repo into `~/.agents/skills/` and then into `~/.claude/skills/`. Edits work right away. Run it again after you add, remove or rename a skill.
 
-| Status    | Meaning                                                                       |
-|-----------|-------------------------------------------------------------------------------|
-| `linked`  | The script made a new link.                                                   |
-| `relink`  | The link was not the absolute path to the skill in `~/.agents/skills/`. The script changed it. |
-| `ok`      | The link is correct. The script did not change it.                            |
-| `skip`    | A real folder with that name is in `~/.claude/skills/`. The script did not change it. |
-| `plugin`  | An installed Claude Code plugin has a skill with that name. The script did not make a link, and removed the link if there was one. |
-| `removed` | The skill is no longer in `~/.agents/skills/`. The script removed its link.   |
+## Layout
 
-Claude Code monitors `~/.claude/skills/`. Changes usually appear in the running session. If a change does not appear, run `/reload-skills` or start a new session.
+```text
+skills/<name>/
+├── SKILL.md       instructions, and when to use the skill
+├── references/    files the skill reads when it needs them
+└── scripts/       scripts the skill runs
+```
+
+Rules for agents that change this repo are in [AGENTS.md](AGENTS.md).

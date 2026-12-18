@@ -11,8 +11,10 @@ description: Link skills from ~/.agents/skills into ~/.claude/skills so that the
 
 ## Run the sync
 
+Run `scripts/sync.sh` from this skill's folder (the base directory shown when the skill loads). The folder depends on how the skill was installed, for example `~/.claude/skills/sync-agent-skills` or a plugin folder:
+
 ```sh
-sh ~/.claude/skills/sync-agent-skills/scripts/sync.sh
+sh <this skill's folder>/scripts/sync.sh
 ```
 
 The script is safe to run any number of times. It only looks at folders that contain a `SKILL.md` and ignores other folders (such as sync folders). It prints one line per skill:

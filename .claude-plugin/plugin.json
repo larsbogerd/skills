@@ -1,0 +1,11 @@
+{
+  "name": "larsbogerd-skills",
+  "description": "Lars Bogerd's personal agent skills.",
+  "author": {
+    "name": "Lars Bogerd",
+    "url": "https://github.com/larsbogerd"
+  },
+  "repository": "https://github.com/larsbogerd/skills",
+  "license": "MIT",
+  "keywords": ["skills"]
+}
